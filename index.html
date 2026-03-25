@@ -75,7 +75,7 @@ html, body { width: 100%; min-height: 100vh; font-family: 'Noto Sans JP', sans-s
 .lock-hint { font-size: 10px; color: rgba(255,255,255,0.75); margin-top: 18px; }
 
 /* ── メインアプリ ── */
-#app { position: relative; z-index: 1; padding: 108px 18px 140px; min-height: 100vh; }
+#app { position: relative; z-index: 1; padding: 108px 18px 100px; min-height: 100vh; }
 
 .header { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 16px; }
 .header-eyebrow { font-family: 'DM Mono', monospace; font-size: 10px; letter-spacing: 3px; color: rgba(255,255,255,0.5); margin-bottom: 4px; }
@@ -140,39 +140,62 @@ html, body { width: 100%; min-height: 100vh; font-family: 'Noto Sans JP', sans-s
 .arrow { display: inline-block; transition: transform 0.2s; }
 .done-toggle.open .arrow { transform: rotate(90deg); }
 
-/* ── 入力バー ── */
-#input-bar {
-  position: fixed; bottom: 0; left: 0; right: 0; z-index: 90;
-  padding: 12px 18px;
-  padding-bottom: calc(12px + env(safe-area-inset-bottom, 0px));
-  background: rgba(0,0,0,0.5); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
-  border-top: 1px solid rgba(255,255,255,0.1);
-  display: flex; align-items: center; gap: 10px;
-}
-#icon-pick-btn {
-  width: 44px; height: 44px; border-radius: 13px; flex-shrink: 0;
-  background: rgba(255,255,255,0.16); border: 1px solid rgba(255,255,255,0.28);
-  cursor: pointer; display: flex; align-items: center; justify-content: center;
-}
-#icon-pick-btn svg { width: 20px; height: 20px; fill: none; stroke: rgba(255,255,255,0.8); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
-#task-input {
-  flex: 1; min-width: 0; padding: 11px 13px;
-  background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.2); border-radius: 13px;
-  font-size: 14px; font-family: inherit; font-weight: 300; color: #fff; outline: none; transition: border-color 0.2s;
-}
-#task-input:focus { border-color: #e8a0b4; }
-#task-input::placeholder { color: rgba(255,255,255,0.28); }
-#add-btn {
-  width: 44px; height: 44px; border-radius: 13px; flex-shrink: 0;
+/* ── FABボタン（右下固定） ── */
+#fab-btn {
+  position: fixed; bottom: calc(24px + env(safe-area-inset-bottom, 0px)); right: 20px; z-index: 90;
+  width: 56px; height: 56px; border-radius: 18px; flex-shrink: 0;
   background: rgba(232,160,180,0.55); border: 1px solid rgba(232,160,180,0.4);
   color: #fff; font-size: 26px; cursor: pointer;
   display: flex; align-items: center; justify-content: center; line-height: 1;
 }
-#add-btn:active { background: rgba(232,160,180,0.85); }
+#fab-btn:active { background: rgba(232,160,180,0.85); }
+
+/* ── 入力モーダル（ロック画面スタイル） ── */
+#input-modal {
+  position: fixed; inset: 0; z-index: 200;
+  display: flex; align-items: center; justify-content: center;
+  background: rgba(0,0,0,0.45); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+  opacity: 0; pointer-events: none; transition: opacity 0.25s;
+}
+#input-modal.open { opacity: 1; pointer-events: auto; }
+.input-card {
+  position: relative; z-index: 1;
+  width: 88%; max-width: 320px;
+  background: rgba(255,255,255,0.18); backdrop-filter: blur(24px) saturate(180%); -webkit-backdrop-filter: blur(24px) saturate(180%);
+  border: 1px solid rgba(255,255,255,0.32); border-radius: 24px; padding: 28px 24px;
+}
+.input-card-eyebrow { font-family: 'DM Mono', monospace; font-size: 10px; letter-spacing: 3px; color: rgba(255,255,255,0.5); margin-bottom: 6px; }
+.input-card-title { font-size: 20px; font-weight: 700; margin-bottom: 20px; }
+.input-icon-row { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; }
+#modal-icon-btn {
+  width: 44px; height: 44px; border-radius: 13px; flex-shrink: 0;
+  background: rgba(255,255,255,0.16); border: 1px solid rgba(255,255,255,0.28);
+  cursor: pointer; display: flex; align-items: center; justify-content: center;
+}
+#modal-icon-btn svg { width: 20px; height: 20px; fill: none; stroke: rgba(255,255,255,0.8); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+#task-input {
+  flex: 1; min-width: 0; padding: 11px 13px;
+  background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.2); border-radius: 13px;
+  font-size: 16px; font-family: inherit; font-weight: 300; color: #fff; outline: none; transition: border-color 0.2s;
+}
+#task-input:focus { border-color: #e8a0b4; }
+#task-input::placeholder { color: rgba(255,255,255,0.28); }
+.input-actions { display: flex; gap: 10px; margin-top: 14px; }
+#modal-cancel-btn {
+  flex: 1; padding: 12px;
+  background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.2); border-radius: 12px;
+  font-family: inherit; font-size: 14px; color: rgba(255,255,255,0.7); cursor: pointer;
+}
+#modal-add-btn {
+  flex: 2; padding: 12px;
+  background: rgba(232,160,180,0.5); border: 1px solid rgba(232,160,180,0.4); border-radius: 12px;
+  font-family: inherit; font-size: 14px; font-weight: 500; color: #fff; cursor: pointer;
+}
 
 /* ── アイコン選択パネル ── */
 #icon-panel {
-  position: fixed; bottom: 80px; left: 12px; right: 12px; z-index: 200;
+  position: fixed; bottom: 50%; left: 12px; right: 12px; z-index: 300;
+  transform: translateY(50%);
   background: rgba(18,10,28,0.92); backdrop-filter: blur(24px); -webkit-backdrop-filter: blur(24px);
   border: 1px solid rgba(255,255,255,0.2); border-radius: 20px; padding: 16px;
   display: none;
@@ -230,22 +253,34 @@ html, body { width: 100%; min-height: 100vh; font-family: 'Noto Sans JP', sans-s
       <span class="arrow">▶</span>
       <span>done &nbsp;<span id="done-count">0</span></span>
     </button>
-    <div id="done-wrap" style="display:none" class="task-list-wrap"></div>
+    <div id="done-wrap" style="display:none"><div class="task-list-wrap" id="done-inner"></div></div>
+  </div>
+</div>
+
+<!-- FABボタン -->
+<button id="fab-btn" style="display:none" onclick="openInputModal()">+</button>
+
+<!-- 入力モーダル -->
+<div id="input-modal">
+  <div class="input-card">
+    <div class="input-card-eyebrow">new task</div>
+    <div class="input-card-title">タスクを追加</div>
+    <div class="input-icon-row">
+      <button id="modal-icon-btn" onclick="toggleIconPanel()">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v2M12 20v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M2 12h2M20 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
+      </button>
+      <input type="text" id="task-input" placeholder="タスクを追加…" maxlength="60"
+        onkeydown="if(event.key==='Enter') addTask()">
+    </div>
+    <div class="input-actions">
+      <button id="modal-cancel-btn" onclick="closeInputModal()">キャンセル</button>
+      <button id="modal-add-btn" onclick="addTask()">追加する</button>
+    </div>
   </div>
 </div>
 
 <!-- アイコンパネル -->
 <div id="icon-panel"><div class="icon-grid" id="icon-grid"></div></div>
-
-<!-- 入力バー -->
-<div id="input-bar" style="display:none">
-  <button id="icon-pick-btn" onclick="toggleIconPanel()">
-    <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v2M12 20v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M2 12h2M20 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
-  </button>
-  <input type="text" id="task-input" placeholder="タスクを追加…" maxlength="60"
-    onkeydown="if(event.key==='Enter') addTask()">
-  <button id="add-btn" onclick="addTask()">+</button>
-</div>
 
 <script>
 const KEY    = 'todo_v3';
@@ -312,6 +347,21 @@ function buildIconGrid() {
   ).join('');
 }
 
+function openInputModal() {
+  document.getElementById('input-modal').classList.add('open');
+  setTimeout(() => document.getElementById('task-input').focus(), 100);
+}
+function closeInputModal() {
+  document.getElementById('input-modal').classList.remove('open');
+  document.getElementById('icon-panel').classList.remove('open');
+  iconPanelOpen = false;
+}
+
+// モーダル外タップで閉じる
+document.getElementById('input-modal').addEventListener('click', function(e) {
+  if (e.target === this) closeInputModal();
+});
+
 function toggleIconPanel() {
   iconPanelOpen = !iconPanelOpen;
   const panel = document.getElementById('icon-panel');
@@ -321,7 +371,7 @@ function toggleIconPanel() {
 
 function pickIcon(id) {
   selectedIconId = id;
-  document.getElementById('icon-pick-btn').innerHTML = iconSVG(id, 20);
+  document.getElementById('modal-icon-btn').innerHTML = iconSVG(id, 20);
   document.getElementById('icon-panel').classList.remove('open');
   iconPanelOpen = false;
   document.getElementById('task-input').focus();
@@ -330,7 +380,7 @@ function pickIcon(id) {
 document.addEventListener('click', e => {
   if (!iconPanelOpen) return;
   const panel = document.getElementById('icon-panel');
-  const btn = document.getElementById('icon-pick-btn');
+  const btn = document.getElementById('modal-icon-btn');
   if (!panel.contains(e.target) && !btn.contains(e.target)) {
     panel.classList.remove('open'); iconPanelOpen = false;
   }
@@ -352,7 +402,7 @@ function unlock() {
   const ls = document.getElementById('lock-screen');
   ls.classList.add('hidden');
   document.getElementById('app').style.display = 'block';
-  document.getElementById('input-bar').style.display = 'flex';
+  document.getElementById('fab-btn').style.display = 'flex';
   document.getElementById('photo-btn').style.display = 'block';
   document.getElementById('reset-btn').style.display = 'block';
   document.getElementById('lock-btn').style.display = 'block';
@@ -363,7 +413,8 @@ function logout() {
   const ls = document.getElementById('lock-screen');
   ls.style.display = 'flex'; ls.classList.remove('hidden');
   document.getElementById('app').style.display = 'none';
-  document.getElementById('input-bar').style.display = 'none';
+  document.getElementById('fab-btn').style.display = 'none';
+  closeInputModal();
   document.getElementById('photo-btn').style.display = 'none';
   document.getElementById('reset-btn').style.display = 'none';
   document.getElementById('lock-btn').style.display = 'none';
@@ -384,7 +435,7 @@ function addTask() {
   const el = document.getElementById('task-input');
   const text = el.value.trim(); if (!text) return;
   const t = load(); t.unshift({ id: Date.now(), text, icon: selectedIconId, done: false });
-  save(t); el.value = ''; render();
+  save(t); el.value = ''; closeInputModal(); render();
 }
 function toggleTask(id) {
   const t = load(); const item = t.find(x => x.id === id);
@@ -412,7 +463,7 @@ function render() {
   const tw = document.getElementById('todo-wrap');
   tw.innerHTML = todo.length ? todo.map(rowHTML).join('') : '<div class="empty-wrap"><div class="empty">all done.</div></div>';
 
-  const dw = document.getElementById('done-wrap');
+  const dw = document.getElementById('done-inner');
   dw.innerHTML = done.length ? done.map(rowHTML).join('') : '<div class="empty-wrap"><div class="empty">none.</div></div>';
 }
 
